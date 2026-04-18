@@ -10,6 +10,7 @@
         showColorPicker: false,
         isBold: false,
         isItalic: false,
+        isBarrageMode: false,
         currentColor: '#000000',
         colorOptions: [
           { name: '黑色', value: '#000000' },
@@ -89,13 +90,54 @@
       getHtmlContent() {
         return this.$refs.editor.innerHTML;
       },
+      getPlainText() {
+        return this.$refs.editor.innerText.trim();
+      },
       clearContent() {
         this.$refs.editor.innerHTML = '';
       },
+      insertLink(e) {
+        e.preventDefault();
+        this.$refs.editor.focus();
+        this.restoreSelection();
+        document.execCommand('insertText', false, '${}');
+        this.saveSelection();
+      },
+      insertImage(e) {
+        e.preventDefault();
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = (event) => {
+          const file = event.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              const imageData = e.target.result;
+              this.$refs.editor.focus();
+              document.execCommand('insertImage', false, imageData);
+              this.saveSelection();
+            };
+            reader.readAsDataURL(file);
+          }
+        };
+        input.click();
+      },
+      toggleBarrageMode(e) {
+        e.preventDefault();
+        this.isBarrageMode = !this.isBarrageMode;
+      },
       sendMessage() {
         const content = this.getHtmlContent().trim();
+        const plainText = this.getPlainText();
         if (content.length && content !== '<br>') {
-          this.$store.dispatch('sendMsg', content);
+          if (this.isBarrageMode) {
+            if (plainText) {
+              this.$store.dispatch('sendBarrage', plainText);
+            }
+          } else {
+            this.$store.dispatch('sendMsg', content);
+          }
           this.clearContent();
         }
       },
@@ -177,14 +219,46 @@
           ></div>
         </div>
       </div>
+      <button 
+        type="button"
+        class="toolbar-btn" 
+        @mousedown="insertLink"
+        :disabled="!currentSession"
+        title="插入链接"
+      >
+        🔗
+      </button>
+      <button 
+        type="button"
+        class="toolbar-btn" 
+        @mousedown="insertImage"
+        :disabled="!currentSession"
+        title="插入图片"
+      >
+        🖼️
+      </button>
       <div class="toolbar-spacer"></div>
+      <div class="barrage-section">
+        <button 
+          type="button"
+          class="toolbar-btn barrage-toggle-btn" 
+          :class="{ active: isBarrageMode }"
+          @mousedown="toggleBarrageMode"
+          :disabled="!currentSession"
+          title="弹幕模式"
+        >
+          🎬
+        </button>
+        <span v-if="isBarrageMode" class="barrage-mode-indicator">弹幕模式</span>
+      </div>
       <button 
         type="button"
         class="send-btn" 
+        :class="{ barrage: isBarrageMode }"
         @click="sendMessage"
         :disabled="!currentSession"
       >
-        发送
+        {{ isBarrageMode ? '发送弹幕' : '发送' }}
       </button>
     </div>
     <div 
@@ -214,7 +288,14 @@
       padding: 6px 12px;
       border-bottom: 1px solid #eee;
       background-color: #f8f9fa;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+
+      .barrage-section {
+        display: flex;
+        align-items: center;
+        margin-right: 8px;
+      }
 
       .toolbar-btn {
         display: inline-flex;
@@ -331,6 +412,25 @@
         &:active:not(:disabled) {
           background-color: #128a7c;
         }
+
+        &.barrage {
+          background-color: #e74c3c;
+
+          &:hover:not(:disabled) {
+            background-color: #c0392b;
+          }
+
+          &:active:not(:disabled) {
+            background-color: #a93226;
+          }
+        }
+      }
+
+      .barrage-mode-indicator {
+        font-size: 12px;
+        color: #e74c3c;
+        margin-right: 10px;
+        font-weight: bold;
       }
     }
 

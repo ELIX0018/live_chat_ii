@@ -1,30 +1,10 @@
 <template>
-  <div class="barrageSendPanel">
-    <span class="soul-label" style="color: red">{{error}}</span>
-    <input style="height: 50%;" class="soul-input" type="text" v-model="msg">
-    <button class="soul-button" @click="sendBarrage">发送弹幕</button>
-  </div>
+  <div class="danmu-placeholder" style="display: none;"></div>
 </template>
 
 <script>
-  import animation from '../js/animate'
   import store from '../js/store'
   export default {
-    data(){
-      return {
-        msg: "",
-        error:'',
-      }
-    },
-    methods: {
-      sendBarrage(){
-        if (!this.msg) {
-          return this.error = '弹幕不能为空'
-        }
-        this.$store.dispatch('sendBarrage', this.msg)
-        this.msg = this.error = "";
-      }
-    },
     mounted(){
       store.state.barrageContainer = document.getElementsByClassName('view')[0];
     }
