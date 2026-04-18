@@ -121,11 +121,14 @@
       }
 
       img {
-        max-width: 200px;
-        max-height: 200px;
+        max-width: 180px;
+        max-height: 180px;
+        width: auto;
+        height: auto;
         border-radius: 4px;
         display: block;
         margin: 5px 0;
+        object-fit: contain;
       }
     }
 

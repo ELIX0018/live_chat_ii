@@ -237,20 +237,18 @@
       >
         🖼️
       </button>
+      <button 
+        type="button"
+        class="toolbar-btn" 
+        :class="{ active: isBarrageMode }"
+        @mousedown="toggleBarrageMode"
+        :disabled="!currentSession"
+        title="弹幕模式"
+      >
+        🎬
+      </button>
       <div class="toolbar-spacer"></div>
-      <div class="barrage-section">
-        <button 
-          type="button"
-          class="toolbar-btn barrage-toggle-btn" 
-          :class="{ active: isBarrageMode }"
-          @mousedown="toggleBarrageMode"
-          :disabled="!currentSession"
-          title="弹幕模式"
-        >
-          🎬
-        </button>
-        <span v-if="isBarrageMode" class="barrage-mode-indicator">弹幕模式</span>
-      </div>
+      <span v-if="isBarrageMode" class="barrage-mode-indicator">弹幕模式</span>
       <button 
         type="button"
         class="send-btn" 
@@ -289,13 +287,9 @@
       border-bottom: 1px solid #eee;
       background-color: #f8f9fa;
       flex-wrap: nowrap;
-      overflow-x: auto;
-
-      .barrage-section {
-        display: flex;
-        align-items: center;
-        margin-right: 8px;
-      }
+      overflow-x: visible;
+      position: relative;
+      z-index: 10;
 
       .toolbar-btn {
         display: inline-flex;
@@ -364,7 +358,7 @@
           border: 1px solid #ddd;
           border-radius: 4px;
           box-shadow: 0 3px 10px rgba(0,0,0,0.2);
-          z-index: 1000;
+          z-index: 9999;
           display: flex;
           flex-wrap: wrap;
           width: 160px;
