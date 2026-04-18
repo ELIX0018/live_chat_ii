@@ -121,10 +121,10 @@
       }
 
       img {
-        max-width: 180px;
-        max-height: 180px;
-        width: auto;
-        height: auto;
+        width: 150px;
+        height: 150px;
+        max-width: 150px;
+        max-height: 150px;
         border-radius: 4px;
         display: block;
         margin: 5px 0;

@@ -248,7 +248,6 @@
         🎬
       </button>
       <div class="toolbar-spacer"></div>
-      <span v-if="isBarrageMode" class="barrage-mode-indicator">弹幕模式</span>
       <button 
         type="button"
         class="send-btn" 
@@ -418,13 +417,6 @@
             background-color: #a93226;
           }
         }
-      }
-
-      .barrage-mode-indicator {
-        font-size: 12px;
-        color: #e74c3c;
-        margin-right: 10px;
-        font-weight: bold;
       }
     }
 
