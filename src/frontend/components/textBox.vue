@@ -237,6 +237,7 @@
       >
         🖼️
       </button>
+      <div class="toolbar-spacer"></div>
       <button 
         type="button"
         class="toolbar-btn" 
@@ -247,7 +248,6 @@
       >
         🎬
       </button>
-      <div class="toolbar-spacer"></div>
       <button 
         type="button"
         class="send-btn" 
