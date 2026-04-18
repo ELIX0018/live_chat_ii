@@ -25,6 +25,21 @@
           el.scrollTop = el.scrollHeight - el.clientHeight;
         }
       }
+    },
+    methods: {
+      handleImageError(e) {
+        e.target.style.display = 'none';
+      },
+      formatContent(content) {
+        if (!content) return content;
+        
+        let formattedContent = content;
+        
+        const linkPattern = /\$\{(https?:\/\/[^\s\}]+)\}/g;
+        formattedContent = formattedContent.replace(linkPattern, '<a href="$1" target="_blank" class="message-link">$1</a>');
+        
+        return formattedContent;
+      }
     }
   }
 </script>
@@ -38,7 +53,7 @@
         </p>
         <div class="main" :class="{ self: item.self }">
           <img class="avatar" width="30" height="30" :src="item.self ? me.img : currentSession.img"/>
-          <div class="text" v-html="item.content"></div>
+          <div class="text" v-html="formatContent(item.content)"></div>
           <div v-if="item.self" class="read-text">{{ item.read | readFilter}} </div>
         </div>
       </li>
@@ -93,6 +108,27 @@
         right: 100%;
         border: 6px solid transparent;
         border-right-color: #fafafa;
+      }
+
+      .message-link {
+        color: #0066cc;
+        text-decoration: underline;
+        cursor: pointer;
+        
+        &:hover {
+          color: #004c99;
+        }
+      }
+
+      img {
+        max-width: 90%;
+        max-height: 300px;
+        width: auto;
+        height: auto;
+        border-radius: 4px;
+        display: block;
+        margin: 5px 0;
+        object-fit: contain;
       }
     }
 
